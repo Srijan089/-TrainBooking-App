@@ -3,6 +3,7 @@ package com.irctc.trainbooking.services;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.irctc.trainbooking.entities.Users;
+import com.irctc.trainbooking.util.UserServiceUtil;
 
 import java.io.File;
 import java.io.IOException;
@@ -25,7 +26,7 @@ public class UserBookingService {
 
     public Boolean loginUser(){
         Optional<Users> foundUser= usersList.stream().filter(user1->{
-            return user1.getName().equals(user.getName()) && userServiceUtil.checkPassword(user.getPassword(),user1.getHashedPassword());
+            return user1.getName().equals(user.getName()) && UserServiceUtil.checkPassword(user.getPassword(),user1.getHashedPassword());
         }).findFirst();
         return foundUser.isPresent();
     }
