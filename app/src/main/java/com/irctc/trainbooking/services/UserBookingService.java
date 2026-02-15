@@ -20,8 +20,16 @@ public class UserBookingService {
     public UserBookingService(Users user1) throws IOException {
 
         this.user = user1;
+        usersList= loadUsers();
+    }
+
+    public UserBookingService() throws IOException {
+      usersList= loadUsers();
+    }
+
+    public List<Users> loadUsers() throws IOException{
         File users=new File(USER_PATH);
-        usersList= mapper.readValue(users, new TypeReference<List<Users>>(){});
+        return mapper.readValue(users, new TypeReference<List<Users>>(){});
     }
 
     public Boolean loginUser(){
@@ -34,11 +42,25 @@ public class UserBookingService {
     public Boolean signUp(Users user1){
         try{
             usersList.add(user1);
-            saveUserListtoFile();
+            saveUserListToFile();
             return Boolean.TRUE;
     }
         catch(IOException ex){
         return Boolean.FALSE;}
+    }
+
+    private void saveUserListToFile() throws IOException {
+        File usersFile = new File(USER_PATH);
+        mapper.writeValue(usersFile, usersList);
+    }
+
+//serialization is done here ||
+
+    public void fetchBookings(){
+        Optional<Users> userFetched = usersList.stream().filter(user1 -> {
+            return user1.getName().equals(user.getName()) && UserServiceUtil.checkPassword(user.getPassword(), user1.getHashedPassword());
+        }).findFirst();
+        userFetched.ifPresent(Users::printTickets);
     }
 
 
